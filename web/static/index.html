@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantum Secure Messaging</title>
+    <meta name="description" content="Web-based quantum-secured messaging using QKD and QBER-driven intrusion detection" />
+    <link rel="stylesheet" href="/static/style.css?v=11" />
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <span class="logo">⚛️</span>
+        <div class="header-text">
+          <h1>Quantum Secure Messaging</h1>
+          <span class="header-subtitle">Post-Quantum Cryptography Hybrid Architecture</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="sidebar">
+        <!-- Control Panel -->
+        <div class="panel control-panel">
+          <h3><span class="panel-icon">🛠</span> CONTROL PANEL</h3>
+          
+          <!-- Active Room -->
+          <div class="control-section">
+            <div class="field-label">Active Room ID</div>
+            <div class="room-display-container">
+              <div class="room-display-wrapper">
+                <span class="key-icon">🔑</span>
+                <input id="currentRoomDisplay" value="Not Connected" readonly class="room-display" title="Current room ID" placeholder="Not Connected" />
+              </div>
+              <button id="copyRoomBtn" class="copy-btn" title="Copy Room ID" disabled>📋</button>
+            </div>
+          </div>
+          
+          <!-- New Session -->
+          <div class="control-section">
+            <div class="field-label">New Session</div>
+            <button id="createBtn" class="primary-btn glow-effect">
+              <span class="btn-icon">+</span> Create New Room
+            </button>
+          </div>
+          
+          <!-- Join Existing -->
+          <div class="control-section">
+            <div class="field-label join-label">Join Existing</div>
+            <div class="join-controls">
+              <input id="joinInput" placeholder="Paste Room ID" autocomplete="off" />
+              <button id="joinBtn" class="icon-btn" title="Join Room">➜</button>
+            </div>
+          </div>
+          <input type="hidden" id="currentRoomId" value="" />
+        </div>
+
+        <!-- Network Status -->
+        <div class="panel">
+          <h3><span class="panel-icon">📡</span> NETWORK STATUS</h3>
+          <div class="stat-row">
+            <span>Connection</span>
+            <span id="status" class="stat-val">Idle</span>
+          </div>
+          <div class="stat-row">
+            <span>QBER</span>
+            <span id="qber" class="stat-val cyan">0.000</span>
+          </div>
+          <div class="stat-row">
+            <span>Encryption</span>
+            <span id="security" class="badge standby">STANDBY</span>
+          </div>
+        </div>
+
+        <!-- Simulation Controls (Moved to bottom) -->
+        <div class="panel sim-controls">
+          <h3><span class="panel-icon">🎛</span> SIMULATION</h3>
+          <div class="stat-row">
+            <span>Distance</span>
+            <span class="stat-val">
+              <input type="number" id="sim-dist" value="0" min="0" max="1000" class="num-input" aria-label="Simulation Distance" title="Simulation Distance in km" placeholder="0" /> km
+            </span>
+          </div>
+          <div class="sim-actions">
+            <button id="btn-rekey" class="sim-btn">🔄 Re-Key</button>
+            <button id="btn-attack" class="sim-btn danger">⚡ Attack</button>
+          </div>
+        </div>
+        
+         <!-- Key Info Panel -->
+        <div class="panel key-info" id="keyInfoPanel">
+           <h4>🔐 Hybrid Key Active</h4>
+           <div class="stat-row">
+             <span>Protocol:</span>
+             <span class="value" id="keySource">BB84 + Kyber</span>
+           </div>
+        </div>
+      </div>
+
+      <!-- Chat Area -->
+      <div id="chat-area">
+        <div class="chat-header">
+          <div class="chat-title"><span class="lock-icon">🔒</span> End-to-End Encrypted Channel</div>
+        </div>
+        <div id="chatBox">
+          <div class="empty-state">
+            <div class="empty-icon">�️</div>
+            <div>Initialize a secure room to begin transmission.</div>
+          </div>
+        </div>
+        <div id="input-area">
+          <input id="messageInput" placeholder="Type a classified message..." disabled autocomplete="off" />
+          <button id="sendBtn" class="send-btn" disabled>➤</button>
+        </div>
+      </div>
+
+      <!-- Block Overlay -->
+      <div id="block-overlay">
+        <div id="block-msg">
+          ⚠️ CHANNEL COMPROMISED
+          <div class="blocked-text">Security Protocol Triggered</div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      Quantum Secure Messaging © 2025 • <span class="system-status">System Online</span>
+    </footer>
+
+    <script src="/static/app.js?v=11"></script>
+  </body>
+</html>
